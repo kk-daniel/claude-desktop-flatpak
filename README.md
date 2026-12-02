@@ -85,16 +85,17 @@ Flatpak.
 
 **Tool extensions** are picked up automatically. The manifest declares the
 `com.visualstudio.code.tool` extension point, so the extensions built for VS Code
-install here unmodified — note the `//25.08` branch, which has to match:
+install here unmodified — note the branch, which has to match the manifest:
 
 ```sh
-flatpak install flathub com.visualstudio.code.tool.podman//25.08
+flatpak install flathub com.visualstudio.code.tool.podman//26.08
 ```
 
 Each one mounts at `/app/tools/<name>`. At launch, its `bin/` is appended to
 `PATH`, and a Python user site-packages directory matching the runtime is
-appended to `PYTHONPATH` when present. `com.visualstudio.code.tool.fish` and
-`.tool.git-lfs` work the same way.
+appended to `PYTHONPATH` when present. Other `com.visualstudio.code.tool.*`
+extensions work the same way once Flathub publishes them for that branch;
+`fish` and `git-lfs` currently stop at older ones.
 
 **SDK extensions** are opt-in, gated by `FLATPAK_ENABLE_SDK_EXT`. Because the app
 runs on `org.freedesktop.Sdk`, any installed `org.freedesktop.Sdk.Extension.*` is
@@ -102,7 +103,7 @@ already mounted at `/usr/lib/sdk/<name>`; the variable selects which of them to
 actually enable, as a comma-separated list of short names:
 
 ```sh
-flatpak install flathub org.freedesktop.Sdk.Extension.golang//25.08
+flatpak install flathub org.freedesktop.Sdk.Extension.golang//26.08
 flatpak run --env=FLATPAK_ENABLE_SDK_EXT=golang ai.claude.Claude
 ```
 
