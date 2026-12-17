@@ -248,6 +248,12 @@ jobs:
         env:
           BRANCH: ${{ (github.ref_type == 'tag' && 'main') || github.head_ref || github.ref_name }}
         run: echo "branch=${BRANCH//\//-}" >> "$GITHUB_OUTPUT"
+      # On AWS runners the linux-aws kernel has overlayfs redirect_dir off, so
+      # updating a runtime that sits in the image's lower layer fails with
+      # EXDEV. Masking skips those updates: the build uses the image's SDK.
+      - name: Mask the SDK
+        run: |
+          flatpak mask --system org.freedesktop.Sdk org.freedesktop.Sdk.Locale org.freedesktop.Platform org.freedesktop.Platform.GL.default org.freedesktop.Platform.codecs-extra
       - name: Build Flatpak
         id: build-flatpak
         uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6.8
