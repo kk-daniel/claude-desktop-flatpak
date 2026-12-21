@@ -20,6 +20,7 @@
   </categories>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="19.39161.7" date="2026-12-21"/>
     <release version="19.39161.4" date="2026-12-19"/>
     <release version="19.39161.1" date="2026-12-18"/>
     <release version="19.28495.1" date="2026-12-16"/>
